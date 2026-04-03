@@ -1,0 +1,14 @@
+{
+  "name": "@noteflow/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.cjs",
+  "dependencies": {
+    "@vue/eslint-config-typescript": "^14.2.0",
+    "eslint-plugin-vue": "^9.31.0"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0",
+    "typescript": "^5.0.0"
+  }
+}

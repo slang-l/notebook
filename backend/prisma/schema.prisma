@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  pages     Page[]
+}
+
+model Page {
+  id          String    @id @default(cuid())
+  title       String    @default("无标题")
+  icon        String?
+  cover       String?
+  parentId    String?
+  isFavorite  Boolean   @default(false)
+  isDeleted   Boolean   @default(false)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  parent      Page?     @relation("PageTree", fields: [parentId], references: [id])
+  children    Page[]    @relation("PageTree")
+  content     PageContent?
+
+  @@index([workspaceId])
+  @@index([parentId])
+}
+
+model PageContent {
+  id        String @id @default(cuid())
+  pageId    String @unique
+  docFormat String @default("blocksuite-yjs-v1")
+  content   Bytes
+  version   Int    @default(1)
+  page      Page   @relation(fields: [pageId], references: [id], onDelete: Cascade)
+}
